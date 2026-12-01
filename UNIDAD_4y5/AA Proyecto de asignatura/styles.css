@@ -1,0 +1,96 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  overflow: hidden;
+  background-color: #bfe6ff;
+}
+
+#ui-overlay {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f2942;
+  border: 2px solid #d4af37;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(26, 58, 82, 0.15);
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: #d4af37;
+  color: #ffffff;
+}
+
+#controls-hint {
+  position: fixed;
+  top: 22px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f2942;
+  border: 1px solid #d4af37;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  max-width: 480px;
+  z-index: 10;
+}
+
+#info-card {
+  position: fixed;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.97);
+  color: #1e293b;
+  padding: 24px;
+  border-radius: 12px;
+  border-left: 6px solid #d4af37;
+  box-shadow: 0 12px 35px rgba(26, 58, 82, 0.25);
+  z-index: 20;
+}
+
+#card-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #b8860b;
+  margin-bottom: 6px;
+}
+
+#card-title {
+  margin-bottom: 10px;
+  font-size: 1.35rem;
+  color: #0f2942;
+}
+
+#card-desc {
+  line-height: 1.55;
+  font-size: 0.98rem;
+  color: #334155;
+  margin-bottom: 16px;
+}
+
+.hidden {
+  display: none !important;
+}
