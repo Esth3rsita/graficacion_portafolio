@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memorial Virtual - Mujeres de Afganistán</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="ui-overlay">
+    <button id="btn-reset">Vista General</button>
+    <button id="btn-tour">Iniciar Recorrido Guiado</button>
+    <button id="btn-next-station" class="hidden">Siguiente Estación ➔</button>
+  </div>
+
+  <div id="controls-hint">
+    Arrastra con el ratón para mirar • Rueda para acercar • W A S D o Flechas para caminar • Clic en las piezas para leer
+  </div>
+
+  <div id="info-card" class="hidden">
+    <span id="card-badge">ESTACIÓN</span>
+    <h2 id="card-title">Título</h2>
+    <p id="card-desc">Descripción</p>
+    <button id="btn-close-card">Cerrar</button>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
