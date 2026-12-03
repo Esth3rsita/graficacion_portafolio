@@ -2,10 +2,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-// Configuración básica de la escena, cámara y renderizador
-
+// Configuración inicial de la escena, cámara y renderizador
 const escena = new THREE.Scene();
-escena.background = new THREE.Color(0xe8e1d3); // colorcito de fondo
+escena.background = new THREE.Color(0xe8e1d3); // Marfil cálido
 escena.fog = new THREE.FogExp2(0xe8e1d3, 0.006);
 
 const camara = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 100);
@@ -31,8 +30,7 @@ controles.rotateSpeed = -0.45;
 controles.minPolarAngle = Math.PI * 0.2;
 controles.maxPolarAngle = Math.PI * 0.8;
 
-// iluminación ambiental y direccional para la escena
-
+// iluminacion mixta
 const luzAmbiental = new THREE.AmbientLight(0xfff4df, 1.05);
 escena.add(luzAmbiental);
 
@@ -60,7 +58,7 @@ function agregarLuzFocal(x, y, z, destinoX, destinoY, destinoZ, color = 0xffe2a3
   return foco;
 }
 
-//texturas del piso y paredes
+// piso, paredes y techo de la galería (textura)
 function crearTexturaPisoGaleria() {
   const lienzo = document.createElement('canvas');
   lienzo.width = 512;
@@ -124,7 +122,7 @@ function crearTexturaMarmolPedestal() {
   return new THREE.CanvasTexture(lienzo);
 }
 
-// Textura sutil de estuco/piedra clara para los muros
+// Textura muro 
 function crearTexturaMuro() {
   const lienzo = document.createElement('canvas');
   lienzo.width = 512;
@@ -163,7 +161,7 @@ function crearTexturaMuro() {
 }
 const texturaMuros = crearTexturaMuro();
 
-// Función para generar muros con relieves 
+// Función para generar muros con relieve 
 function crearMuroFacetado(ancho, alto, segmentosX, segmentosY, profundidadMaxima) {
   const geometria = new THREE.PlaneGeometry(ancho, alto, segmentosX, segmentosY);
   const posiciones = geometria.attributes.position;
@@ -216,7 +214,7 @@ escena.add(piso);
 
 const materialDorado = new THREE.MeshStandardMaterial({ color: 0xc49a4a, metalness: 0.72, roughness: 0.3 });
 
-// Muros 
+// Muros facetados 3D
 const muroFondo = crearMuroFacetado(36, 7.2, 10, 3, 0.85);
 muroFondo.position.set(0, 3.6, -14.2);
 escena.add(muroFondo);
@@ -235,7 +233,7 @@ muroDerecho.rotation.y = -Math.PI / 2;
 muroDerecho.position.set(16.2, 3.6, 0);
 escena.add(muroDerecho);
 
-// techo
+// techo 
 const grupoTecho = new THREE.Group();
 
 const plafon = new THREE.Mesh(
@@ -298,97 +296,137 @@ function registrarInteractivo(objeto3D, etiqueta, titulo, descripcion) {
   });
 }
 
-// ficha técnica 
+// Ficha tecnica
 function crearTotemFichaTecnica() {
   const lienzo = document.createElement('canvas');
   lienzo.width = 512;
-  lienzo.height = 768;
+  lienzo.height = 820;
   const contexto = lienzo.getContext('2d');
 
-  const degradado = contexto.createLinearGradient(0, 0, 0, 768);
-  degradado.addColorStop(0, '#ffffff');
-  degradado.addColorStop(1, '#e3f4ff');
-  contexto.fillStyle = degradado;
-  contexto.fillRect(0, 0, 512, 768);
+  function dibujarContenidoTotem(logoInstitucion = null, logoCarrera = null) {
+    const degradado = contexto.createLinearGradient(0, 0, 0, 820);
+    degradado.addColorStop(0, '#ffffff');
+    degradado.addColorStop(1, '#e3f4ff');
+    contexto.fillStyle = degradado;
+    contexto.fillRect(0, 0, 512, 820);
 
-  contexto.strokeStyle = '#d4af37';
-  contexto.lineWidth = 12;
-  contexto.strokeRect(18, 18, 476, 732);
+    // Marco dorado
+    contexto.strokeStyle = '#c49a4a';
+    contexto.lineWidth = 12;
+    contexto.strokeRect(18, 18, 476, 784);
 
-  contexto.fillStyle = '#0f2942';
-  contexto.font = 'bold 23px sans-serif';
-  contexto.textAlign = 'center';
-  contexto.fillText('TECNOLÓGICO NACIONAL DE MÉXICO', 256, 75);
-  contexto.font = '18px sans-serif';
-  contexto.fillStyle = '#2b5b84';
-  contexto.fillText('Campus Felipe Carrillo Puerto', 256, 105);
+    // Logo del tec
+    if (logoInstitucion) {
+      contexto.drawImage(logoInstitucion, 42, 34, 82, 82);
+    } else {
+      contexto.strokeStyle = '#0f2942';
+      contexto.lineWidth = 2;
+      contexto.strokeRect(42, 38, 76, 70);
+      contexto.fillStyle = '#0f2942';
+      contexto.font = 'bold 13px sans-serif';
+      contexto.textAlign = 'center';
+      contexto.fillText('TecNM', 80, 78);
+    }
 
-  contexto.beginPath();
-  contexto.moveTo(60, 130);
-  contexto.lineTo(452, 130);
-  contexto.strokeStyle = '#d4af37';
-  contexto.lineWidth = 3;
-  contexto.stroke();
+    // Logo isc
+    if (logoCarrera) {
+      contexto.drawImage(logoCarrera, 388, 34, 82, 82);
+    } else {
+      contexto.strokeStyle = '#c49a4a';
+      contexto.lineWidth = 2;
+      contexto.strokeRect(394, 38, 76, 70);
+      contexto.fillStyle = '#b8860b';
+      contexto.font = 'bold 14px sans-serif';
+      contexto.textAlign = 'center';
+      contexto.fillText('ISC', 432, 78);
+    }
 
-  contexto.fillStyle = '#0f2942';
-  contexto.font = 'bold 27px sans-serif';
-  contexto.fillText('MEMORIAL VIRTUAL:', 256, 185);
-  contexto.fillStyle = '#b8860b';
-  contexto.fillText('MUJERES DE AFGANISTÁN', 256, 222);
+    // Encabezado Institucional
+    contexto.fillStyle = '#0f2942';
+    contexto.font = 'bold 16px sans-serif';
+    contexto.textAlign = 'center';
+    contexto.fillText('TECNOLÓGICO NACIONAL', 256, 62);
+    contexto.fillText('DE MÉXICO', 256, 82);
+    contexto.font = '14px sans-serif';
+    contexto.fillStyle = '#2b5b84';
+    contexto.fillText('Campus Felipe Carrillo Puerto', 256, 104);
 
-  contexto.textAlign = 'left';
-  contexto.font = 'bold 20px sans-serif';
-  contexto.fillStyle = '#b8860b';
-  contexto.fillText('Asignatura:', 50, 285);
-  contexto.fillStyle = '#0f2942';
-  contexto.font = '19px sans-serif';
-  contexto.fillText('Graficación', 50, 313);
+    contexto.beginPath();
+    contexto.moveTo(45, 130);
+    contexto.lineTo(467, 130);
+    contexto.strokeStyle = '#c49a4a';
+    contexto.lineWidth = 3;
+    contexto.stroke();
 
-  contexto.font = 'bold 20px sans-serif';
-  contexto.fillStyle = '#b8860b';
-  contexto.fillText('Docente:', 50, 368);
-  contexto.fillStyle = '#0f2942';
-  contexto.font = '19px sans-serif';
-  contexto.fillText('MTI. Paloma Gongora Sabido', 50, 396);
-    
-  contexto.font = 'bold 20px sans-serif';
-  contexto.fillStyle = '#b8860b';
-  contexto.fillText('Semestre y Grupo:', 50, 453);
-  contexto.fillStyle = '#0f2942';
-  contexto.font = '19px sans-serif';
-  contexto.fillText('3-A', 50, 481);
+    // Título de la obra
+    contexto.fillStyle = '#0f2942';
+    contexto.font = 'bold 24px sans-serif';
+    contexto.fillText('MEMORIAL VIRTUAL:', 256, 172);
+    contexto.fillStyle = '#b8860b';
+    contexto.fillText('MUJERES DE AFGANISTÁN', 256, 204);
 
-  contexto.font = 'bold 20px sans-serif';
-  contexto.fillStyle = '#b8860b';
-  contexto.fillText('Autora:', 50, 519);
-  contexto.fillStyle = '#0f2942';
-  contexto.font = 'bold 19px sans-serif';
-  contexto.fillText('Blanca Esther González Ramírez', 50, 547);
+    // Ficha técnica completa
+    contexto.textAlign = 'left';
+    const datosFicha = [
+      { etiqueta: 'Carrera:', valor: 'Ing. en Sistemas Computacionales' },
+      { etiqueta: 'Asignatura:', valor: 'Graficación' },
+      { etiqueta: 'Semestre y Grupo:', valor: '3er Semestre • Grupo A (ISC-3A)' },
+      { etiqueta: 'Docente:', valor: 'MTI. Paloma Gongora Sabido' },
+      { etiqueta: 'Autora:', valor: 'Blanca Esther González Ramírez' }
+    ];
 
-  contexto.font = 'bold 20px sans-serif';
-  contexto.fillStyle = '#b8860b';
-  contexto.fillText('Controles de Navegación:', 50, 574);
-  contexto.fillStyle = '#1e3a5f';
-  contexto.font = '17px sans-serif';
-  contexto.fillText('• Girar mirada: Arrastrar con clic izquierdo', 50, 604);
-  contexto.fillText('• Caminar: Teclas W A S D o Flechas', 50, 634);
-  contexto.fillText('• Tour automático: Botón "Recorrido Guiado"', 50, 664);
+    let posicionY = 250;
+    datosFicha.forEach((dato) => {
+      contexto.font = 'bold 18px sans-serif';
+      contexto.fillStyle = '#b8860b';
+      contexto.fillText(dato.etiqueta, 48, posicionY);
+      contexto.fillStyle = '#0f2942';
+      contexto.font = '18px sans-serif';
+      contexto.fillText(dato.valor, 48, posicionY + 24);
+      posicionY += 64;
+    });
 
+    // Controles de navegación
+    contexto.font = 'bold 18px sans-serif';
+    contexto.fillStyle = '#b8860b';
+    contexto.fillText('Controles de Navegación:', 48, 595);
+    contexto.fillStyle = '#1e3a5f';
+    contexto.font = '16px sans-serif';
+    contexto.fillText('• Girar mirada: Arrastrar con clic izquierdo', 48, 624);
+    contexto.fillText('• Caminar: Teclas W A S D o Flechas', 48, 650);
+    contexto.fillText('• Avanzar rápido: Rueda del ratón', 48, 676);
+    contexto.fillText('• Tour automático: Botón "Recorrido Guiado"', 48, 702);
+  }
+
+  dibujarContenidoTotem();
   const textura = new THREE.CanvasTexture(lienzo);
-  const grupoTotem = new THREE.Group();
+  textura.colorSpace = THREE.SRGBColorSpace;
 
-  const cuerpo = new THREE.Mesh(
-    new THREE.BoxGeometry(1.55, 2.35, 0.2),
-    materialDorado
-  );
-  cuerpo.position.y = 1.175;
+  let imagenTec = null;
+  let imagenCarrera = null;
+
+  const cargadorImagenes = new THREE.ImageLoader();
+  cargadorImagenes.load('./fotos/logo_tecnm.png', (imagen) => {
+    imagenTec = imagen;
+    dibujarContenidoTotem(imagenTec, imagenCarrera);
+    textura.needsUpdate = true;
+  });
+  cargadorImagenes.load('./fotos/logo_isc.jfif', (imagen) => {
+    imagenCarrera = imagen;
+    dibujarContenidoTotem(imagenTec, imagenCarrera);
+    textura.needsUpdate = true;
+  });
+
+  const grupoTotem = new THREE.Group();
+  const cuerpo = new THREE.Mesh(new THREE.BoxGeometry(1.55, 2.48, 0.2), materialDorado);
+  cuerpo.position.y = 1.24;
   cuerpo.castShadow = true;
 
   const placa = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.42, 2.18),
+    new THREE.PlaneGeometry(1.42, 2.32),
     new THREE.MeshStandardMaterial({ map: textura, roughness: 0.25 })
   );
-  placa.position.set(0, 1.175, 0.11);
+  placa.position.set(0, 1.24, 0.11);
 
   grupoTotem.add(cuerpo, placa);
   grupoTotem.position.set(-3.5, 0, 6.5);
@@ -397,7 +435,7 @@ function crearTotemFichaTecnica() {
 }
 crearTotemFichaTecnica();
 
-// Derecho a la educación (izquierda)
+// Estacion 1
 const grupoEstacion1 = new THREE.Group();
 grupoEstacion1.position.set(-8.5, 0, -2);
 
@@ -459,7 +497,7 @@ registrarInteractivo(
   'Desde 2021 y hasta la actualidad, Afganistán es el único país del mundo donde se prohíbe formalmente a las niñas y mujeres asistir a la escuela secundaria y a la universidad. Este libro bajo aros dorados honra a quienes estudian en secreto desde casa.'
 );
 
-// La voz  y el arte silenciado 
+// Estacion 2
 const grupoEstacion2 = new THREE.Group();
 grupoEstacion2.position.set(0, 0, -7.5);
 
@@ -521,7 +559,7 @@ registrarInteractivo(
   'Las normativas recientes restringen que la voz de las mujeres se escuche en público, prohibiéndoles cantar, recitar poesía o hablar en espacios abiertos. Este micrófono representa la resistencia de escritoras, periodistas y artistas afganas.'
 );
 
-// Libertad y esperanza (derecha)
+// Estacion 3
 const grupoEstacion3 = new THREE.Group();
 grupoEstacion3.position.set(8.5, 0, -2);
 
@@ -588,7 +626,7 @@ registrarInteractivo(
   'Actualmente las mujeres tienen restringido viajar o desplazarse largas distancias sin un acompañante masculino (mahram) y enfrentan el cierre de parques y espacios recreativos. Esta ave simboliza el anhelo universal de libertad.'
 );
 
-// Cuadros con fots 
+// Cuadros
 const cargadorTexturas = new THREE.TextureLoader();
 
 function crearArteRespaldo(titulo, subtitulo, colorFondo1, colorFondo2) {
@@ -678,7 +716,7 @@ function crearCuadroPared({ x, y, z, rotacionY, rutaFoto, etiqueta, titulo, desc
   registrarInteractivo(grupoCuadro, etiqueta, titulo, descripcion);
 }
 
-// Cuadros de la pared izquierda
+//cuadro en la pared izquierda
 crearCuadroPared({
   x: -15.2, y: 3.1, z: -5.5, rotacionY: Math.PI / 2,
   rutaFoto: './fotos/foto1.jpeg',
@@ -697,7 +735,7 @@ crearCuadroPared({
   color1: '#426c78', color2: '#b9c9bd'
 });
 
-// Cuadros en el fondo
+//cuandro en el fondo 
 crearCuadroPared({
   x: -10.5, y: 3.1, z: -13.2, rotacionY: 0,
   rutaFoto: './fotos/foto7.jpeg',
@@ -734,7 +772,7 @@ crearCuadroPared({
   color1: '#557b70', color2: '#d9c9a8'
 });
 
-// Cuadros en la pared derecha
+//cuadro en la pared derecha
 crearCuadroPared({
   x: 15.2, y: 3.1, z: -5.5, rotacionY: -Math.PI / 2,
   rutaFoto: './fotos/foto5.jpeg',
@@ -753,7 +791,7 @@ crearCuadroPared({
   color1: '#8c6d5b', color2: '#e2cda9'
 });
 
-// Iluminación focal suave para las ocho fotografías
+// iluminacion para cada cuadro 
 [
   [-12.0, 5.9, -5.5, -15.1, 3.1, -5.5],
   [-12.0, 5.9, 1.5, -15.1, 3.1, 1.5],
@@ -786,7 +824,7 @@ const molduraLateralSupDer = molduraLateralSupIzq.clone();
 molduraLateralSupDer.position.x = 16.05;
 escena.add(molduraLateralSupDer);
 
-// Navegación guiada por estaciones
+// navegacion en primera persona 
 const botonReiniciar = document.getElementById('btn-reset');
 const botonRecorrido = document.getElementById('btn-tour');
 const botonSiguienteEstacion = document.getElementById('btn-next-station');
@@ -894,7 +932,7 @@ window.addEventListener('wheel', (evento) => {
   controles.target.add(diferenciaMovimiento);
 });
 
-// =Interación para ver descripciones de las estaciones
+// interacción con objetos 3D
 const lanzadorRayos = new THREE.Raycaster();
 const raton = new THREE.Vector2();
 const tarjetaInfo = document.getElementById('info-card');
@@ -941,7 +979,7 @@ window.addEventListener('pointerup', (evento) => {
   }
 });
 
-
+//
 window.addEventListener('resize', () => {
   camara.aspect = window.innerWidth / window.innerHeight;
   camara.updateProjectionMatrix();
